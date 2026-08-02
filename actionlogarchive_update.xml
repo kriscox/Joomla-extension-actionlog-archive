@@ -72,6 +72,7 @@
 			<downloadurl type="full"
 				format="zip">https://github.com/kriscox/Joomla-extension-actionlog-archive/releases/download/1.0.3/pkg_actionlogarchive.zip</downloadurl>
 		</downloads>
+		<sha256>f7ae79a2daf9d0c811cf8583cdb218ea6a8c2ea57869f95495c1a74ef2bd2431</sha256>
 		<maintainer>CoCoCo</maintainer>
 		<maintainerurl>https://www.cococo.be</maintainerurl>
 		<targetplatform name="joomla"
