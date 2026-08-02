@@ -54,6 +54,12 @@ class ExportModel extends BaseDatabaseModel
      */
     public function exportAndPurge(): array
     {
+        if (!\class_exists(ZipArchive::class)) {
+            throw new RuntimeException('PHP zip extension (ZipArchive) is required for action log export.');
+        }
+
+        $this->ensureSchema();
+
         $params = ComponentHelper::getParams('com_actionlogarchive');
         $retentionDays = max(1, (int) $params->get('retention_days', 90));
         $delimiter = (string) $params->get('csv_delimiter', ';');
@@ -171,7 +177,9 @@ class ExportModel extends BaseDatabaseModel
             throw new RuntimeException('Unable to open temporary CSV stream.');
         }
 
-        fputcsv($handle, self::COLUMNS, $delimiter, '"', '\\');
+        // Do not pass a non-empty $escape argument: PHP 8.4 deprecates it and Joomla
+        // can promote that deprecation to a 500 ErrorException.
+        fputcsv($handle, self::COLUMNS, $delimiter, '"');
 
         foreach ($rows as $row) {
             $line = [];
@@ -180,7 +188,7 @@ class ExportModel extends BaseDatabaseModel
                 $line[] = (string) ($row->$column ?? '');
             }
 
-            fputcsv($handle, $line, $delimiter, '"', '\\');
+            fputcsv($handle, $line, $delimiter, '"');
         }
 
         rewind($handle);
@@ -290,6 +298,37 @@ class ExportModel extends BaseDatabaseModel
             ->where($db->quoteName('id') . ' = 1');
         $db->setQuery($query);
         $db->execute();
+    }
+
+    /**
+     * Ensure the state table exists.
+     *
+     * @return  void
+     */
+    private function ensureSchema(): void
+    {
+        /** @var DatabaseInterface $db */
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        $table = $db->replacePrefix('#__actionlogarchive_state');
+        $tables = $db->getTableList();
+
+        if (\in_array($table, $tables, true)) {
+            return;
+        }
+
+        $db->setQuery(
+            'CREATE TABLE IF NOT EXISTS ' . $db->quoteName('#__actionlogarchive_state') . ' ('
+            . $db->quoteName('id') . ' INT UNSIGNED NOT NULL DEFAULT 1,'
+            . $db->quoteName('last_exported_id') . ' BIGINT UNSIGNED NOT NULL DEFAULT 0,'
+            . $db->quoteName('last_export_at') . ' DATETIME NULL DEFAULT NULL,'
+            . $db->quoteName('last_export_count') . ' INT UNSIGNED NOT NULL DEFAULT 0,'
+            . $db->quoteName('last_purged_count') . ' INT UNSIGNED NOT NULL DEFAULT 0,'
+            . 'PRIMARY KEY (' . $db->quoteName('id') . ')'
+            . ') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci'
+        );
+        $db->execute();
+
+        $this->ensureStateRow();
     }
 
     /**

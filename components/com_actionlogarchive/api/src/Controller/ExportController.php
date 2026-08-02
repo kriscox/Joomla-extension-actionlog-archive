@@ -48,34 +48,33 @@ class ExportController extends ApiController
         $user = $app->getIdentity();
 
         if (
-            $user->guest
+            $user === null
+            || $user->guest
             || (
                 !$user->authorise('actionlogarchive.export', 'com_actionlogarchive')
                 && !$user->authorise('core.admin', 'com_actionlogarchive')
             )
         ) {
-            $app->setHeader('Status', '403 Forbidden', true);
-            echo new JsonResponse(null, Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'), true);
-            $app->close();
-        }
-
-        /** @var ExportModel $model */
-        $model = $app->bootComponent('com_actionlogarchive')
-            ->getMVCFactory()
-            ->createModel('Export', 'Administrator', ['ignore_request' => true]);
-
-        if (!$model instanceof ExportModel) {
-            $app->setHeader('Status', '500 Internal Server Error', true);
-            echo new JsonResponse(null, Text::_('JLIB_APPLICATION_ERROR_MODEL_CREATE'), true);
-            $app->close();
+            $this->sendJsonError(403, Text::_('JLIB_APPLICATION_ERROR_ACCESS_FORBIDDEN'));
         }
 
         try {
+            /** @var ExportModel|null $model */
+            $model = $this->getModel('Export', 'Administrator', ['ignore_request' => true]);
+
+            if (!$model instanceof ExportModel) {
+                $model = $app->bootComponent('com_actionlogarchive')
+                    ->getMVCFactory()
+                    ->createModel('Export', 'Administrator', ['ignore_request' => true]);
+            }
+
+            if (!$model instanceof ExportModel) {
+                throw new \RuntimeException(Text::_('JLIB_APPLICATION_ERROR_MODEL_CREATE'));
+            }
+
             $result = $model->exportAndPurge();
         } catch (\Throwable $e) {
-            $app->setHeader('Status', '500 Internal Server Error', true);
-            echo new JsonResponse(null, $e->getMessage(), true);
-            $app->close();
+            $this->sendJsonError(500, $e->getMessage());
         }
 
         $app->setHeader('Content-Type', 'application/zip', true);
@@ -93,6 +92,24 @@ class ExportController extends ApiController
         $app->sendHeaders();
 
         echo $result['zipBinary'];
+        $app->close();
+    }
+
+    /**
+     * Send a JSON error payload and stop the application.
+     *
+     * @param   int     $status   HTTP status code.
+     * @param   string  $message  Error message.
+     *
+     * @return  void
+     */
+    private function sendJsonError(int $status, string $message): void
+    {
+        $app = Factory::getApplication();
+        $app->setHeader('Status', (string) $status, true);
+        $app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
+        $app->sendHeaders();
+        echo new JsonResponse(null, $message, true);
         $app->close();
     }
 }

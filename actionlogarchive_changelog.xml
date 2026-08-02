@@ -23,4 +23,13 @@
 			<item>Fixed export HTTP 406 more robustly: enable the webservices plugin on install/update, accept both JSON-API and zip Accept headers, and document the required Accept: application/vnd.api+json header for curl.</item>
 		</fix>
 	</changelog>
+	<changelog>
+		<element>pkg_actionlogarchive</element>
+		<type>package</type>
+		<version>1.0.3</version>
+		<fix>
+			<item>Fixed export HTTP 500 caused by PHP 8.4 fputcsv escape deprecation being promoted to an exception.</item>
+			<item>Added clearer JSON error responses, ZipArchive detection, and automatic state-table creation if missing.</item>
+		</fix>
+	</changelog>
 </changelogs>

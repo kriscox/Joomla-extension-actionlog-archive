@@ -49,15 +49,21 @@ class PlgWebservicesActionlogarchive extends CMSPlugin
             $app->addFormatMap('application/zip', 'raw');
         }
 
+        // Keep default JSON-API negotiation. Clients should send
+        // Accept: application/vnd.api+json. The response body is still a ZIP.
+        // application/zip is also accepted when addFormatMap() succeeded above.
         $defaults = [
             'public' => false,
             'component' => 'com_actionlogarchive',
-            'format' => [
+        ];
+
+        if (\is_object($app) && \method_exists($app, 'addFormatMap')) {
+            $defaults['format'] = [
                 'application/vnd.api+json',
                 'application/json',
                 'application/zip',
-            ],
-        ];
+            ];
+        }
 
         $router->addRoutes([
             new Route(
