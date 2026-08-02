@@ -15,4 +15,12 @@
 			<item>Fixed HTTP 406 on export when using Accept: application/zip by registering zip as an allowed API content type.</item>
 		</fix>
 	</changelog>
+	<changelog>
+		<element>pkg_actionlogarchive</element>
+		<type>package</type>
+		<version>1.0.2</version>
+		<fix>
+			<item>Fixed export HTTP 406 more robustly: enable the webservices plugin on install/update, accept both JSON-API and zip Accept headers, and document the required Accept: application/vnd.api+json header for curl.</item>
+		</fix>
+	</changelog>
 </changelogs>

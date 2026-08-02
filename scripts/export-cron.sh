@@ -12,11 +12,11 @@ OUTFILE="${OUTDIR}/actionlogs-${MONTH}.zip"
 
 mkdir -p "$OUTDIR"
 
-# Accept may be application/zip or application/vnd.api+json.
-# The response body is always a ZIP (Content-Type: application/zip).
+# Use Joomla's default API Accept. The response body is still a ZIP
+# (Content-Type: application/zip). Accept: application/zip also works from 1.0.2+.
 curl -fsS \
   -H "Authorization: Bearer ${TOKEN}" \
-  -H "Accept: application/zip" \
+  -H "Accept: application/vnd.api+json" \
   -X POST "${SITE_URL}/api/index.php/v1/actionlogarchive/export" \
   -o "$OUTFILE"
 

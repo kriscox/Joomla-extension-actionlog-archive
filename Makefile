@@ -8,7 +8,7 @@ all: package
 
 package: pkg_actionlogarchive.zip
 
-pkg_actionlogarchive.zip: pkg_actionlogarchive.xml packages/com_actionlogarchive.zip packages/actionlogarchive.zip language/en-GB/pkg_actionlogarchive.sys.ini language/nl-BE/pkg_actionlogarchive.sys.ini
+pkg_actionlogarchive.zip: pkg_actionlogarchive.xml script.php packages/com_actionlogarchive.zip packages/actionlogarchive.zip language/en-GB/pkg_actionlogarchive.sys.ini language/nl-BE/pkg_actionlogarchive.sys.ini
 	@rm -f pkg_actionlogarchive.zip
 	zip -r pkg_actionlogarchive.zip $+
 

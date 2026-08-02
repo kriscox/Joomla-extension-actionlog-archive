@@ -6,7 +6,7 @@
 	<authorUrl>https://cococo.be</authorUrl>
 	<copyright>CoCoCo</copyright>
 	<license>GPL v3</license>
-	<version>1.0.1</version>
+	<version>1.0.2</version>
 	<description>COM_ACTIONLOGARCHIVE_XML_DESCRIPTION</description>
 
 	<namespace path="src/">CoCoCo\Component\Actionlogarchive</namespace>

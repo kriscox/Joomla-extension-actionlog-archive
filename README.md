@@ -28,11 +28,13 @@ make -B pkg_actionlogarchive.zip
 
 ### After install
 
-1. Enable plugin **System → Plugins → Web Services - Action Log Archive**.
+1. Confirm plugin **System → Plugins → Web Services - Action Log Archive** is enabled (the package installer enables it automatically).
 2. Configure **Components → Action Log Archive → Options**:
    - **Minimum retention (days)** — rows younger than this are never deleted (default `90`)
    - **CSV delimiter**
 3. Create a dedicated Joomla user with permission **Export action logs** (or Super User) and generate an **API token** for that user.
+
+If `curl` returns HTTP **406**, the webservice plugin is usually disabled or the `Accept` header is wrong. Use `Accept: application/vnd.api+json` and verify the plugin is enabled.
 
 ## API
 
@@ -76,11 +78,10 @@ MONTH="$(date +%Y-%m)"
 
 mkdir -p "$OUTDIR"
 
-# Accept may be application/zip or application/vnd.api+json.
-# The response body is always a ZIP (Content-Type: application/zip).
+# Use Joomla's default API Accept. Response body is still a ZIP.
 curl -fsS \
   -H "Authorization: Bearer ${TOKEN}" \
-  -H "Accept: application/zip" \
+  -H "Accept: application/vnd.api+json" \
   -X POST "${SITE_URL}/api/index.php/v1/actionlogarchive/export" \
   -o "${OUTDIR}/actionlogs-${MONTH}.zip"
 
