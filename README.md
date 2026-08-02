@@ -6,18 +6,33 @@ This extension is standalone and is **not** part of Balancirk.
 
 ## Install
 
-1. Build the package (or download a release zip):
+### From GitHub release (no local upload)
+
+After a version tag is published, install in Joomla via **System → Install → Extensions → Install from URL**:
+
+```text
+https://github.com/kriscox/Joomla-extension-actionlog-archive/releases/latest/download/pkg_actionlogarchive.zip
+```
+
+Once installed, Joomla checks the package update server for newer releases (see `actionlogarchive_update.xml`).
+
+### From a local build
+
+1. Build the package:
 
 ```bash
 make -B pkg_actionlogarchive.zip
 ```
 
 2. In Joomla: **System → Install → Extensions** → upload `pkg_actionlogarchive.zip`.
-3. Enable plugin **System → Plugins → Web Services - Action Log Archive**.
-4. Configure **Components → Action Log Archive → Options**:
+
+### After install
+
+1. Enable plugin **System → Plugins → Web Services - Action Log Archive**.
+2. Configure **Components → Action Log Archive → Options**:
    - **Minimum retention (days)** — rows younger than this are never deleted (default `90`)
    - **CSV delimiter**
-5. Create a dedicated Joomla user with permission **Export action logs** (or Super User) and generate an **API token** for that user.
+3. Create a dedicated Joomla user with permission **Export action logs** (or Super User) and generate an **API token** for that user.
 
 ## API
 
@@ -88,16 +103,23 @@ Suggested schedule: once per month (for example the 1st at 02:00).
 - PHP with `zip` extension
 - Bearer token authentication for the Joomla web services API
 
+## Releases
+
+Pushing a semver tag (`x.y.z`) triggers GitHub Actions to:
+
+1. Build `pkg_actionlogarchive.zip`
+2. Publish a GitHub Release with that zip
+3. Write the package `sha256` into `actionlogarchive_update.xml` via a follow-up PR
+
+Release checklist (also in `AGENTS.md`):
+
+1. Bump `<version>` in the package, component, and plugin manifests
+2. Add English entries to `actionlogarchive_changelog.xml` and `actionlogarchive_update.xml`
+3. Merge to `main`, then tag and push: `git tag 1.0.1 && git push origin 1.0.1`
+
 ## Repository
 
-Intended GitHub repository: `https://github.com/kriscox/Joomla-extension-actionlog-archive`
-
-If the remote does not exist yet, create an empty public repo with that name and push:
-
-```bash
-git remote add origin git@github.com:kriscox/Joomla-extension-actionlog-archive.git
-git push -u origin master
-```
+`https://github.com/kriscox/Joomla-extension-actionlog-archive`
 
 ## License
 

@@ -20,4 +20,11 @@
 		<language tag="en-GB">en-GB/pkg_actionlogarchive.sys.ini</language>
 		<language tag="nl-BE">nl-BE/pkg_actionlogarchive.sys.ini</language>
 	</languages>
+
+	<changelogurl>https://raw.githubusercontent.com/kriscox/Joomla-extension-actionlog-archive/main/actionlogarchive_changelog.xml</changelogurl>
+
+	<updateservers>
+		<server type="extension"
+			name="Action Log Archive">https://raw.githubusercontent.com/kriscox/Joomla-extension-actionlog-archive/main/actionlogarchive_update.xml</server>
+	</updateservers>
 </extension>

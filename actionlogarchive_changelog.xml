@@ -1,0 +1,10 @@
+<changelogs>
+	<changelog>
+		<element>pkg_actionlogarchive</element>
+		<type>package</type>
+		<version>1.0.0</version>
+		<addition>
+			<item>Initial release: export User Action Logs via REST API for external cron backups, with configurable retention purge.</item>
+		</addition>
+	</changelog>
+</changelogs>
