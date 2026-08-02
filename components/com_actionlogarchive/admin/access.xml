@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<access component="com_actionlogarchive">
+	<section name="component">
+		<action name="core.admin" title="JACTION_ADMIN" description="JACTION_ADMIN_COMPONENT_DESC" />
+		<action name="core.manage" title="JACTION_MANAGE" description="JACTION_MANAGE_COMPONENT_DESC" />
+		<action name="actionlogarchive.export" title="COM_ACTIONLOGARCHIVE_ACTION_EXPORT" description="COM_ACTIONLOGARCHIVE_ACTION_EXPORT_DESC" />
+	</section>
+</access>

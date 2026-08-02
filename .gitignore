@@ -1,0 +1,7 @@
+packages/*.zip
+pkg_actionlogarchive.zip
+*.tar.gz
+.DS_Store
+.env
+.idea/
+.vscode/

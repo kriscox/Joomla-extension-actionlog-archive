@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+	<fieldset name="basic"
+		label="COM_ACTIONLOGARCHIVE_CONFIG_BASIC_LABEL"
+		description="COM_ACTIONLOGARCHIVE_CONFIG_BASIC_DESC">
+		<field
+			name="retention_days"
+			type="number"
+			label="COM_ACTIONLOGARCHIVE_CONFIG_RETENTION_DAYS_LABEL"
+			description="COM_ACTIONLOGARCHIVE_CONFIG_RETENTION_DAYS_DESC"
+			default="90"
+			min="1"
+			step="1"
+			required="true"
+			filter="integer"
+		/>
+		<field
+			name="csv_delimiter"
+			type="list"
+			label="COM_ACTIONLOGARCHIVE_CONFIG_CSV_DELIMITER_LABEL"
+			description="COM_ACTIONLOGARCHIVE_CONFIG_CSV_DELIMITER_DESC"
+			default=";"
+			filter="raw"
+			>
+			<option value=";">COM_ACTIONLOGARCHIVE_CONFIG_CSV_DELIMITER_SEMICOLON</option>
+			<option value=",">COM_ACTIONLOGARCHIVE_CONFIG_CSV_DELIMITER_COMMA</option>
+		</field>
+	</fieldset>
+
+	<fieldset name="permissions"
+		label="JCONFIG_PERMISSIONS_LABEL"
+		description="JCONFIG_PERMISSIONS_DESC">
+		<field
+			name="rules"
+			type="rules"
+			label="JCONFIG_PERMISSIONS_LABEL"
+			filter="rules"
+			component="com_actionlogarchive"
+			section="component"
+		/>
+	</fieldset>
+</config>

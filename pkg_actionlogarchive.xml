@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+	<name>Action Log Archive</name>
+	<packagename>actionlogarchive</packagename>
+	<creationDate>August 2026</creationDate>
+	<author>Kris Cox</author>
+	<authorUrl>https://cococo.be</authorUrl>
+	<authorEmail>info@cococo.be</authorEmail>
+	<copyright>CoCoCo</copyright>
+	<license>GPL v3</license>
+	<version>1.0.0</version>
+	<description>PKG_ACTIONLOGARCHIVE_DESCRIPTION</description>
+
+	<files folder="packages">
+		<file type="component" id="com_actionlogarchive">com_actionlogarchive.zip</file>
+		<file type="plugin" id="actionlogarchive" group="webservices">actionlogarchive.zip</file>
+	</files>
+
+	<languages folder="language">
+		<language tag="en-GB">en-GB/pkg_actionlogarchive.sys.ini</language>
+		<language tag="nl-BE">nl-BE/pkg_actionlogarchive.sys.ini</language>
+	</languages>
+</extension>

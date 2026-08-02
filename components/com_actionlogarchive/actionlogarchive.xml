@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+	<name>COM_ACTIONLOGARCHIVE</name>
+	<creationDate>August 2026</creationDate>
+	<author>Kris Cox</author>
+	<authorUrl>https://cococo.be</authorUrl>
+	<copyright>CoCoCo</copyright>
+	<license>GPL v3</license>
+	<version>1.0.0</version>
+	<description>COM_ACTIONLOGARCHIVE_XML_DESCRIPTION</description>
+
+	<namespace path="src/">CoCoCo\Component\Actionlogarchive</namespace>
+
+	<files folder="site/">
+		<folder>src</folder>
+	</files>
+
+	<administration>
+		<files folder="admin/">
+			<folder>language</folder>
+			<folder>services</folder>
+			<folder>src</folder>
+			<folder>tmpl</folder>
+			<folder>sql</folder>
+			<filename>access.xml</filename>
+			<filename>config.xml</filename>
+		</files>
+
+		<languages>
+			<language tag="en-GB">admin/language/en-GB/com_actionlogarchive.ini</language>
+			<language tag="en-GB">admin/language/en-GB/com_actionlogarchive.sys.ini</language>
+			<language tag="nl-BE">admin/language/nl-BE/com_actionlogarchive.ini</language>
+			<language tag="nl-BE">admin/language/nl-BE/com_actionlogarchive.sys.ini</language>
+		</languages>
+
+		<menu link="option=com_actionlogarchive&amp;view=status">COM_ACTIONLOGARCHIVE_MENU</menu>
+	</administration>
+
+	<api>
+		<files folder="api">
+			<folder>src</folder>
+		</files>
+	</api>
+
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+
+	<update>
+		<schemas>
+			<schemapath type="mysql">sql/updates/mysql</schemapath>
+		</schemas>
+	</update>
+</extension>

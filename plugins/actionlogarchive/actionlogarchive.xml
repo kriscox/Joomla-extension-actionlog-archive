@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="webservices" method="upgrade">
+	<name>plg_webservices_actionlogarchive</name>
+	<creationDate>August 2026</creationDate>
+	<author>Kris Cox</author>
+	<authorUrl>https://cococo.be</authorUrl>
+	<copyright>CoCoCo</copyright>
+	<license>GPL v3</license>
+	<version>1.0.0</version>
+	<description>PLG_WEBSERVICES_ACTIONLOGARCHIVE_XML_DESCRIPTION</description>
+
+	<files>
+		<filename plugin="actionlogarchive">actionlogarchive.php</filename>
+		<folder>language</folder>
+	</files>
+</extension>
