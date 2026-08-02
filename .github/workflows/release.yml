@@ -55,13 +55,12 @@ jobs:
               --notes "Automated release for ${GITHUB_REF_NAME}. See actionlogarchive_changelog.xml for details."
           fi
 
-      - name: Commit checksum to main via squash PR
+      - name: Commit checksum to main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           version="${GITHUB_REF_NAME}"
-          branch="chore/update-checksum-${version}"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -71,15 +70,23 @@ jobs:
             exit 0
           fi
 
-          # Build a linear commit on top of current main (prefer squash / no merge commits).
+          # Commit on top of current main. Prefer a squash PR when Actions may open PRs;
+          # otherwise push the checksum commit directly to main.
           git fetch origin main
           git stash push -u -m "checksum-${version}" -- actionlogarchive_update.xml
-          git checkout -B "${branch}" origin/main
+          git checkout -B "chore/update-checksum-${version}" origin/main
           git stash pop
 
           git add actionlogarchive_update.xml
           git commit -m "chore: add sha256 checksum for ${version}"
 
+          if git push origin "HEAD:main"; then
+            echo "Pushed checksum commit directly to main."
+            exit 0
+          fi
+
+          echo "Direct push to main failed; falling back to PR flow." >&2
+          branch="chore/update-checksum-${version}"
           git push -u origin "${branch}" --force
 
           if gh pr view "${branch}" --json number >/dev/null 2>&1; then
