@@ -12,6 +12,8 @@ OUTFILE="${OUTDIR}/actionlogs-${MONTH}.zip"
 
 mkdir -p "$OUTDIR"
 
+# Accept may be application/zip or application/vnd.api+json.
+# The response body is always a ZIP (Content-Type: application/zip).
 curl -fsS \
   -H "Authorization: Bearer ${TOKEN}" \
   -H "Accept: application/zip" \

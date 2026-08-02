@@ -76,6 +76,8 @@ MONTH="$(date +%Y-%m)"
 
 mkdir -p "$OUTDIR"
 
+# Accept may be application/zip or application/vnd.api+json.
+# The response body is always a ZIP (Content-Type: application/zip).
 curl -fsS \
   -H "Authorization: Bearer ${TOKEN}" \
   -H "Accept: application/zip" \
@@ -84,6 +86,7 @@ curl -fsS \
 
 unzip -t "${OUTDIR}/actionlogs-${MONTH}.zip"
 ```
+
 
 Suggested schedule: once per month (for example the 1st at 02:00).
 

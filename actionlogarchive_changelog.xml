@@ -7,4 +7,12 @@
 			<item>Initial release: export User Action Logs via REST API for external cron backups, with configurable retention purge.</item>
 		</addition>
 	</changelog>
+	<changelog>
+		<element>pkg_actionlogarchive</element>
+		<type>package</type>
+		<version>1.0.1</version>
+		<fix>
+			<item>Fixed HTTP 406 on export when using Accept: application/zip by registering zip as an allowed API content type.</item>
+		</fix>
+	</changelog>
 </changelogs>

@@ -10,6 +10,8 @@
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Application\ApiApplication;
+use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Router\Route;
 
@@ -34,9 +36,22 @@ class PlgWebservicesActionlogarchive extends CMSPlugin
      */
     public function onBeforeApiRoute(&$router): void
     {
+        $app = Factory::getApplication();
+
+        // Allow Accept: application/zip for binary export downloads.
+        // Joomla's API negotiator defaults to application/vnd.api+json only.
+        if ($app instanceof ApiApplication) {
+            $app->addFormatMap('application/zip', 'raw');
+        }
+
         $defaults = [
             'public' => false,
             'component' => 'com_actionlogarchive',
+            'format' => [
+                'application/zip',
+                'application/vnd.api+json',
+                'application/json',
+            ],
         ];
 
         $router->addRoutes([

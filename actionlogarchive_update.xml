@@ -19,4 +19,23 @@
 			version="(4|5|6)\." />
 		<php_minimum>8.1</php_minimum>
 	</update>
+	<update>
+		<name>Action Log Archive</name>
+		<description>Action Log Archive extension package</description>
+		<element>pkg_actionlogarchive</element>
+		<type>package</type>
+		<client>site</client>
+		<version>1.0.1</version>
+		<changelogurl>https://raw.githubusercontent.com/kriscox/Joomla-extension-actionlog-archive/main/actionlogarchive_changelog.xml</changelogurl>
+		<infourl title="Action Log Archive">https://github.com/kriscox/Joomla-extension-actionlog-archive/blob/main/README.md</infourl>
+		<downloads>
+			<downloadurl type="full"
+				format="zip">https://github.com/kriscox/Joomla-extension-actionlog-archive/releases/download/1.0.1/pkg_actionlogarchive.zip</downloadurl>
+		</downloads>
+		<maintainer>CoCoCo</maintainer>
+		<maintainerurl>https://www.cococo.be</maintainerurl>
+		<targetplatform name="joomla"
+			version="(4|5|6)\." />
+		<php_minimum>8.1</php_minimum>
+	</update>
 </updates>
